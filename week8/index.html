@@ -1,30 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Projection Mapping Project</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
-    <script src="https://unpkg.com/p5.js-svg@1.6.0"></script>
-    <script src="sketch8.1.js"></script>
+    <title>Alice in Wonderland | Projection Mapping</title>
 
     <style>
         body {
             margin: 0;
-            padding: 40px;
-            background: #f8f8f8;
+            padding: 0;
+            background: #faf9f7;
             color: #222;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
+            padding: 65px 30px 100px;
         }
 
         h1 {
-            font-size: 32px;
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-top: 65px;
             margin-bottom: 15px;
         }
 
@@ -34,37 +41,204 @@
             margin-bottom: 25px;
         }
 
-        video {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            display: block;
-            margin-bottom: 30px;
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 35px;
         }
 
-        canvas {
+        img, video {
             display: block;
-            max-width: 100%;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        video {
+            background: #000;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .media {
+            margin: 25px 0;
+        }
+
+        .caption {
+            font-size: 13px;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 60px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 20px 70px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
+    <main class="container">
 
-        <h1>Projection Mapping Project</h1>
+        <h1>Alice in Wonderland</h1>
+
+        <div class="subtitle">
+            Week 7 — Projection Mapping | Ideation & Prototyping
+        </div>
+
+        <h2>Project Overview</h2>
 
         <p>
-            This is the final version of our "Alice in Wonderland"
+            We explored how projection mapping could transform a three-dimensional structure into an animated visual experience. 
+            Inspired by Alice in Wonderland, we created a series of animated
+            scenes and mapped them onto different
+            surfaces of our physical installation.
         </p>
 
-        <video controls playsinline>
-            <source src="projection mapping.mp4">
-            Your browser does not support video playback.
-        </video>
+       
+        <hr class="divider">
 
-      
+        <h2>01 — First Try</h2>
 
-    </div>
+        <p>
+            We began by experimenting with projection mapping
+            on physical surfaces. During our first attempt,
+            we focused on understanding how the projected
+            image aligned with the structure and how the
+            position of the projector affected the result.
+        </p>
+
+
+
+        <div class="image-grid">
+            <div>
+                <img src="PM first try1.jpg">
+                <div class="caption">First projection mapping experiment</div>
+            </div>
+
+            <div>
+                <img src="PM first try 2.jpg">
+                <div class="caption">Exploring projection alignment</div>
+            </div>
+        </div>
+
+        <h2>02 — Second Exploration</h2>
+
+        <p>
+            Based on our first experiment, we continued
+            exploring the relationship between the projected
+            visuals and the physical structure.
+            We tested with new sketches of "Alice in Wonderland"to achieve better alignment.
+        </p>
+
+    
+
+        <div class="media">
+            <img src="PM2nd try.jpg">
+            <div class="caption">Second projection mapping test</div>
+        </div>
+
+        <div class="media">
+            <video controls playsinline preload="metadata">
+                <source src="PM2nd exploration.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+            <div class="caption">Video documentation of our second exploration</div>
+        </div>
+
+        <h2>03 — Sketch Development & Integration</h2>
+
+        <p>
+            For my individual contribution, I created an
+            animation featuring playing cards and bat eyes.
+            By continuously changing the width of each card,
+            I simulated a flipping effect without using
+            a three-dimensional model. As the cards flipped,
+            they gradually revealed the eyes behind them.
+        </p>
+
+        <p>
+            After collecting sketches from my group members,
+            I worked on integrating them into one p5.mapper
+            project. I organized the global variables,
+            adapted drawing functions to use separate
+            graphics buffers with the "pg." prefix,
+            and assigned each animation to its own Quad.
+        </p>
+
+        <p>
+            One of the biggest challenges was adapting the
+            rose animation to our version of p5.js.
+            With the help of AI and repeated debugging,
+            I replaced the original Bézier shape rendering
+            with a method that calculated points along
+            the curves and reconstructed the petals
+            using triangles.
+        </p>
+
+        <h2>04 — Final Outcome</h2>
+
+        <p>
+            For the final improvemnet, we added the Alice vdieo to claim our theme 
+            Then we presented our Alice in Wonderland during the class
+           
+        </p>
+
+        <div class="media">
+            <video controls playsinline preload="metadata">
+                <source src="projection mapping.mp4">
+                Your browser does not support video playback.
+            </video>
+            <div class="caption">Final projection mapping installation</div>
+        </div>
+
+        <h2>Reflection</h2>
+
+        <p>
+            This project helped me understand that projection
+            mapping is not simply about displaying animations
+            on an object. The physical structure, projector
+            position, and digital content all influence
+            the final experience.
+        </p>
+
+        <p>
+            I also learned that combining multiple sketches
+            requires more than putting different pieces of
+            code into one file. We needed to consider
+            variable conflicts, rendering methods, library
+            compatibility, and overall performance.
+        </p>
+
+        <p>
+            Although AI helped me explore possible solutions
+            during debugging, I still needed to test each
+            change and understand why certain approaches
+            worked or failed. This process reminded me that
+            experimentation and iteration are important
+            parts of both creative coding and physical making.
+        </p>
+
+    </main>
 </body>
 </html>
