@@ -346,15 +346,15 @@ function mousePressed(){
 }
 
 function keyPressed(){
-    if(key==='f'||key==='F'){
+    if(key=='f'){
         fullscreen(!fullscreen())
     }
 
-    if(key==='1'){
+    if(key=='1'){
         leftClip=(leftClip+1)%clips.length
     }
 
-    if(key==='2'){
+    if(key=='2'){
         rightClip=(rightClip+1)%clips.length
     }
 }
