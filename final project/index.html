@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>POSE MATCH</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/p5.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/addons/p5.sound.min.js"></script>
+
+    <script src="https://unpkg.com/ml5@1.2.1/dist/ml5.min.js"></script>
+
+    <script src="sketch.js" defer></script>
+
+    <style>
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            padding:0;
+            background:#191730;
+            color:white;
+            font-family:Arial,sans-serif;
+            text-align:center;
+            overflow-x:hidden;
+        }
+
+        canvas{
+            display:block;
+            margin:0 auto;
+        }
+
+        button,input,select{
+            padding:12px 20px;
+            margin:6px;
+            font-size:16px;
+            border:0;
+            border-radius:6px;
+            font-family:inherit;
+        }
+
+        button{
+            background:#735ada;
+            color:white;
+            cursor:pointer;
+            font-weight:bold;
+            transition:0.2s;
+        }
+
+        button:hover{
+            background:#927cf5;
+            transform:scale(1.04);
+        }
+
+        button:active{
+            transform:scale(0.96);
+        }
+
+        input,select{
+            background:#ffffff;
+            color:#191730;
+        }
+
+        input:focus,select:focus{
+            outline:3px solid #927cf5;
+        }
+
+        input[type="file"]{
+            background:#302b4f;
+            color:white;
+        }
+
+        video{
+            display:none;
+        }
+
+        #fullscreen{
+            position:fixed;
+            top:15px;
+            right:15px;
+            z-index:100;
+            background:rgba(255,255,255,0.12);
+            font-size:12px;
+            border:1px solid rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="fullscreen">FULLSCREEN</button>
+
+    <script>
+        const fullscreenButton=document.getElementById('fullscreen')
+
+        fullscreenButton.addEventListener('click',async()=>{
+            if(!document.fullscreenElement){
+                await document.documentElement.requestFullscreen()
+            }else{
+                await document.exitFullscreen()
+            }
+        })
+
+        document.addEventListener('fullscreenchange',()=>{
+            fullscreenButton.textContent=document.fullscreenElement
+                ?'EXIT FULLSCREEN'
+                :'FULLSCREEN'
+        })
+    </script>
+
+</body>
+
+</html>
