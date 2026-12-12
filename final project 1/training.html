@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Training Studio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1.2.1/dist/ml5.min.js"></script>
+    <script src="sketch.js" defer></script>
+</head>
+
+<body>
+
+    <div id="canvas"></div>
+
+    <div class="controls">
+
+        <select id="poseSelect" onchange="changePose()">
+            <option value="613">613 Jump</option>
+            <option value="614">614 Double squat</option>
+            <option value="615">615 Side kick partner</option>
+            <option value="616">616 Partner lean</option>
+            <option value="617">617 Double lean</option>
+            <option value="618">618 Partner star</option>
+            <option value="619">619 Double balance</option>
+            <option value="620">620 Side kick</option>
+            <option value="621">621 Forward reach</option>
+            <option value="622">622 Seated tuck</option>
+            <option value="623">623 Reverse bridge</option>
+            <option value="624">624 Wide squat</option>
+            <option value="625">625 Plank</option>
+            <option value="626">626 Side plank</option>
+            <option value="627">627 Tree pose</option>
+            <option value="628">628 Airplane balance</option>
+            <option value="other1">Other single</option>
+            <option value="other2">Other double</option>
+        </select>
+
+        <button onclick="recordPose()">Record / Stop</button>
+        <button onclick="trainModel()">Train</button>
+        <button onclick="exportData()">Export JSON</button>
+        <button onclick="saveModel()">Save Model</button>
+        <button onclick="clearPose()">Clear Selected</button>
+
+        <input type="file" accept=".json"
+            onchange="importData(event)">
+
+        <button onclick="location.href='index.html'">
+            HOME
+        </button>
+
+    </div>
+
+</body>
+</html>

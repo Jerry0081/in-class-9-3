@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Player Names</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>WHAT'S YOUR NAME?</h2>
+
+    <div class="nameBox">
+
+        <input id="player1"
+            placeholder="Player 1">
+
+        <input id="player2"
+            placeholder="Player 2">
+
+        <br>
+
+        <button onclick="nextPage()">
+            NEXT
+        </button>
+
+        <button onclick="location.href='mode.html'">
+            BACK
+        </button>
+
+    </div>
+
+    <script>
+        let mode=Number(localStorage.getItem('mode'))||1
+
+        if(mode===1){
+            document.getElementById('player2').style.display='none'
+        }
+
+        function nextPage(){
+            let name1=document.getElementById('player1').value
+            let name2=document.getElementById('player2').value
+
+            let names=[name1||'Player 1']
+
+            if(mode===2){
+                names.push(name2||'Player 2')
+            }
+
+            localStorage.setItem('names',JSON.stringify(names))
+
+            location.href='rules.html'
+        }
+    </script>
+
+</body>
+</html>

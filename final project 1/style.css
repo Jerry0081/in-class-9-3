@@ -1,0 +1,186 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Kalam:wght@400;700&display=swap');
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:white;
+    color:black;
+    font-family:'Kalam',cursive;
+    text-align:center;
+}
+
+h1,h2,h3,button{
+    font-family:'Permanent Marker',cursive;
+}
+
+h1{
+    font-size:clamp(70px,12vw,170px);
+    line-height:0.95;
+    margin:20px 0;
+    font-weight:normal;
+}
+
+h2{
+    font-size:clamp(35px,6vw,75px);
+    margin:45px 0;
+    text-decoration:underline;
+    text-underline-offset:12px;
+}
+
+h3{
+    font-size:35px;
+    margin:10px;
+}
+
+p{
+    font-size:25px;
+}
+
+button{
+    color:black;
+    background:white;
+    border:3px solid black;
+    border-radius:2px 5px 3px 1px;
+    font-size:20px;
+    padding:10px 25px;
+    margin:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:black;
+    color:white;
+}
+
+button.small{
+    font-size:15px;
+    padding:6px 12px;
+}
+
+input,select{
+    font-family:'Kalam',cursive;
+    font-size:20px;
+    border:2px solid black;
+    padding:8px;
+    margin:10px;
+    background:white;
+}
+
+input[type="file"]{
+    font-size:14px;
+    max-width:260px;
+}
+
+.home{
+    min-height:95vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.homeText{
+    width:55%;
+}
+
+.home #canvas{
+    width:45%;
+}
+
+.homeText p{
+    font-size:26px;
+}
+
+.homeText button:not(.small){
+    font-size:35px;
+    padding:10px 70px;
+}
+
+.choices{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:12vw;
+    margin:50px 0;
+}
+
+.nameBox{
+    margin:100px auto;
+}
+
+.rules{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:70px 20px;
+    gap:25px;
+}
+
+.rules div{
+    width:220px;
+    border-bottom:2px solid black;
+}
+
+.rules p{
+    font-size:21px;
+}
+
+.note{
+    font-size:15px;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.controls button{
+    font-size:15px;
+    padding:6px 15px;
+    margin:5px;
+}
+
+canvas{
+    display:block;
+    margin:auto;
+}
+
+video{
+    display:none;
+}
+
+table{
+    border-collapse:collapse;
+    width:65%;
+    margin:35px auto;
+    font-size:25px;
+}
+
+td,th{
+    padding:12px;
+    border-bottom:2px solid black;
+}
+
+@media(max-width:700px){
+    .home{
+        flex-direction:column;
+    }
+
+    .homeText,.home #canvas{
+        width:100%;
+    }
+
+    .choices{
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    table{
+        width:90%;
+    }
+}

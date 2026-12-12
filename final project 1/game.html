@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pose Match Game</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1.2.1/dist/ml5.min.js"></script>
+    <script src="sketch.js" defer></script>
+</head>
+
+<body class="gamePage">
+
+    <div id="canvas"></div>
+
+    <div class="controls">
+
+        <button id="startButton" onclick="startGame()">
+            START GAME
+        </button>
+
+        <button onclick="location.href='index.html'">
+            HOME
+        </button>
+
+        <button onclick="document.documentElement.requestFullscreen()">
+            FULLSCREEN
+        </button>
+
+    </div>
+
+</body>
+</html>

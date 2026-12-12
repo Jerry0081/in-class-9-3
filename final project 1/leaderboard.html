@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>LEADERBOARD</h2>
+
+    <button onclick="showScores(1)">
+        SINGLE PLAYER
+    </button>
+
+    <button onclick="showScores(2)">
+        TWO PLAYERS
+    </button>
+
+    <table id="scoreTable"></table>
+
+    <button onclick="location.href='mode.html'">
+        PLAY AGAIN
+    </button>
+
+    <button onclick="location.href='index.html'">
+        HOME
+    </button>
+
+    <script>
+        let scores=JSON.parse(
+            localStorage.getItem('poseMatchScores')||'[]'
+        )
+
+        function showScores(mode){
+            let table=document.getElementById('scoreTable')
+
+            table.innerHTML=`
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+            `
+
+            let list=scores.filter(s=>s.mode===mode)
+
+            list.sort((a,b)=>b.score-a.score)
+
+            for(let i=0;i<Math.min(list.length,8);i++){
+                let row=table.insertRow()
+
+                row.insertCell().textContent=i+1
+                row.insertCell().textContent=list[i].names
+                row.insertCell().textContent=list[i].score
+            }
+
+            if(list.length===0){
+                let row=table.insertRow()
+                let cell=row.insertCell()
+
+                cell.colSpan=3
+                cell.textContent='No scores yet'
+            }
+        }
+
+        showScores(Number(localStorage.getItem('mode'))||1)
+    </script>
+
+</body>
+</html>
