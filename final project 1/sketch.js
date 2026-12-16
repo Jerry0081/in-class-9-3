@@ -1,4 +1,3 @@
-
 let page=location.pathname.split('/').pop()
 
 let library=[
@@ -1396,6 +1395,8 @@ function startGame(){
     gameState='countdown'
 
     document.getElementById('startButton').style.display='none'
+
+
 }
 
 function nextWall(){
@@ -1417,8 +1418,8 @@ function nextWall(){
 
     wallDuration=map(
         millis()-gameStart,
-        0,20000,
-        4000,1200,
+        0,40000,
+        6000,3000,
         true
     )
 
@@ -1536,10 +1537,10 @@ function playGame(){
     let elapsed=millis()-gameStart
 
     let remaining=max(
-        0,20-floor(elapsed/1000)
+        0,40-floor(elapsed/1000)
     )
 
-    if(elapsed>=20000){
+    if(elapsed>=40000){
 
         finishGame()
 
@@ -1771,11 +1772,15 @@ function checkResult(passed){
 
         highlight=frames.slice()
 
+        
+
     }else{
 
         lives--
 
         feedback='MISS'
+
+        
     }
 
     feedbackTime=millis()
@@ -1922,3 +1927,5 @@ function windowResized(){
         )
     }
 }
+
+
